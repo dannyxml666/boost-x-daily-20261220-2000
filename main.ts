@@ -24,6 +24,14 @@ if (
   throw new Error("POSTS.json must contain one to four post URLs");
 }
 
+const postPattern = /^https:\/\/x\.com\/[A-Za-z0-9_]+\/status\/\d+$/;
+if (parsed.posts.some((post) => !postPattern.test(post))) {
+  throw new Error("Every POSTS.json entry must be an x.com status URL");
+}
+if (new Set(parsed.posts).size !== parsed.posts.length) {
+  throw new Error("POSTS.json must not repeat a post URL");
+}
+
 mkdirSync(outputDir, { recursive: true });
 copyFileSync(source, destination);
 console.log(`Copied ${parsed.posts.length} Boost-X post URLs to ${destination}`);
